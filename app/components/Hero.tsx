@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import FadeIn from './FadeIn';
 import Magnet from './Magnet';
 import { ContactButton, LiveProjectButton } from './Buttons';
@@ -58,7 +59,7 @@ export default function HeroSection() {
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
                 onClick={() => setActiveNav(link.label)}
-                className={`group relative font-[var(--font-cursive)] italic font-semibold tracking-wide text-base sm:text-2xl md:text-3xl lg:text-[2rem] transition-all duration-300 hover:scale-105 active:scale-95 ${
+                className={`group relative font-[var(--font-cursive)] italic font-semibold tracking-wide text-sm sm:text-2xl md:text-3xl lg:text-[2rem] transition-all duration-300 hover:scale-105 active:scale-95 whitespace-nowrap ${
                   isActive
                     ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-red-400 drop-shadow-[0_0_16px_rgba(96,165,250,0.85)]'
                     : 'text-[#D7E2EA] hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-blue-400 hover:via-indigo-300 hover:to-red-400 hover:drop-shadow-[0_0_14px_rgba(96,165,250,0.8)] active:drop-shadow-[0_0_18px_rgba(248,113,113,0.95)]'
@@ -92,20 +93,23 @@ export default function HeroSection() {
         </FadeIn>
       </div>
 
-      {/* Centered Split Headline (Avatar sits cleanly in center gap on sm+, and flows cleanly below on mobile) */}
-      <div className="relative flex-1 flex flex-col sm:flex-row items-center justify-center px-4 md:px-10 py-2 sm:py-0">
-        <div className="relative z-10 overflow-hidden w-full">
-          <FadeIn delay={0.15} y={40}>
-            <h1 className="font-black uppercase tracking-tight leading-[0.92] whitespace-nowrap w-full grid grid-cols-2 items-center text-[8.5vw] sm:text-[7.8vw] md:text-[8vw] lg:text-[8.2vw] select-none">
-              <span className="hero-heading pr-4 sm:pr-24 md:pr-32 lg:pr-36 text-right">Hi, i’m</span>
-              <span className="hero-heading pl-4 sm:pl-24 md:pl-32 lg:pl-36 text-left">bharat</span>
-            </h1>
-          </FadeIn>
-        </div>
+      {/* Centered Split Headline (centered above avatar on mobile, split around avatar on sm+) */}
+      <div className="relative flex-1 flex flex-col sm:flex-row items-center justify-center px-4 md:px-10 py-3 sm:py-0 w-full">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
+          className="relative z-10 w-full"
+        >
+          <h1 className="font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap w-full flex items-center justify-center gap-2 sm:gap-0 sm:grid sm:grid-cols-2 text-[10vw] sm:text-[7.8vw] md:text-[8vw] lg:text-[8.2vw] select-none">
+            <span className="hero-heading sm:pr-24 md:pr-32 lg:pr-36 sm:text-right">Hi, i’m</span>
+            <span className="hero-heading sm:pl-24 md:pl-32 lg:pl-36 sm:text-left">bharat</span>
+          </h1>
+        </motion.div>
       </div>
 
       {/* Layer 2 (z-20): Transparent Cutout Avatar + Ambient Glow */}
-      <div className="relative mx-auto -mt-4 mb-2 sm:my-0 sm:absolute sm:left-1/2 sm:-translate-x-1/2 z-20 sm:bottom-8 md:bottom-10 w-[210px] sm:w-[335px] md:w-[400px] lg:w-[470px]">
+      <div className="relative mx-auto mt-1 mb-3 sm:my-0 sm:absolute sm:left-1/2 sm:-translate-x-1/2 z-20 sm:bottom-8 md:bottom-10 w-[210px] sm:w-[335px] md:w-[400px] lg:w-[470px]">
         <FadeIn delay={0.6} y={30}>
           <Magnet
             padding={150}
