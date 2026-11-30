@@ -257,10 +257,10 @@ function SportsCarSvg({ scrollDir }: { scrollDir: 'down' | 'up' }) {
       />
 
       {/* Side mirrors */}
-      <rect x="1.5" y="21" width="2.5" height="4" rx="1" fill="#312e81" />
-      <rect x="24" y="21" width="2.5" height="4" rx="1" fill="#312e81" />
+      <rect x="1.5" y="21" width="2.5" height="4" rx="1" fill="#e2e8f0" />
+      <rect x="24" y="21" width="2.5" height="4" rx="1" fill="#e2e8f0" />
 
-      {/* Main matte-black / indigo sports body */}
+      {/* Main pearl-white / silver racing body */}
       <rect
         x="4"
         y="4"
@@ -268,23 +268,26 @@ function SportsCarSvg({ scrollDir }: { scrollDir: 'down' | 'up' }) {
         height="43"
         rx="7.5"
         fill="url(#carBody)"
-        stroke="#6366f1"
+        stroke="#cbd5e1"
         strokeWidth="1"
-        strokeOpacity="0.65"
       />
 
+      {/* Twin racing stripes */}
+      <line x1="12" y1="5" x2="12" y2="46" stroke="#2563eb" strokeOpacity="0.55" strokeWidth="1.4" />
+      <line x1="16" y1="5" x2="16" y2="46" stroke="#ef4444" strokeOpacity="0.55" strokeWidth="1.4" />
+
       {/* Rear window */}
-      <path d="M7.5 11.5C7.5 10.2 8.6 9.5 10 9.5H18C19.4 9.5 20.5 10.2 20.5 11.5L19.5 16.5H8.5L7.5 11.5Z" fill="#09090b" />
+      <path d="M7.5 11.5C7.5 10.2 8.6 9.5 10 9.5H18C19.4 9.5 20.5 10.2 20.5 11.5L19.5 16.5H8.5L7.5 11.5Z" fill="#0f172a" />
 
       {/* Roof */}
-      <rect x="8.2" y="17" width="11.6" height="9.5" rx="2.5" fill="#18181b" stroke="#4f46e5" strokeOpacity="0.35" strokeWidth="0.7" />
+      <rect x="8.2" y="17" width="11.6" height="9.5" rx="2.5" fill="#f8fafc" stroke="#94a3b8" strokeOpacity="0.6" strokeWidth="0.7" />
 
       {/* Front windshield */}
-      <path d="M8.5 27H19.5L20.8 34C20.8 35.2 19.6 36 18 36H10C8.4 36 7.2 35.2 7.2 34L8.5 27Z" fill="#09090b" />
+      <path d="M8.5 27H19.5L20.8 34C20.8 35.2 19.6 36 18 36H10C8.4 36 7.2 35.2 7.2 34L8.5 27Z" fill="#0f172a" />
 
       {/* Hood racing vents */}
-      <line x1="11" y1="38.5" x2="11" y2="43.5" stroke="#4f46e5" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" />
-      <line x1="17" y1="38.5" x2="17" y2="43.5" stroke="#4f46e5" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" />
+      <line x1="10.2" y1="38.5" x2="10.2" y2="43.5" stroke="#64748b" strokeOpacity="0.6" strokeWidth="1" strokeLinecap="round" />
+      <line x1="17.8" y1="38.5" x2="17.8" y2="43.5" stroke="#64748b" strokeOpacity="0.6" strokeWidth="1" strokeLinecap="round" />
 
       {/* Headlights */}
       <rect
@@ -306,9 +309,9 @@ function SportsCarSvg({ scrollDir }: { scrollDir: 'down' | 'up' }) {
 
       <defs>
         <linearGradient id="carBody" x1="14" y1="4" x2="14" y2="47" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#1e1b4b" />
-          <stop offset="0.5" stopColor="#18181b" />
-          <stop offset="1" stopColor="#09090b" />
+          <stop stopColor="#ffffff" />
+          <stop offset="0.55" stopColor="#f1f5f9" />
+          <stop offset="1" stopColor="#cbd5e1" />
         </linearGradient>
         <linearGradient id="headlightBeam" x1="14" y1="47" x2="14" y2="54" gradientUnits="userSpaceOnUse">
           <stop stopColor="#fef08a" stopOpacity="0.85" />
