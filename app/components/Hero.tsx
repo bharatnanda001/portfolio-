@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import FadeIn from './FadeIn';
 import Magnet from './Magnet';
 import { ContactButton, LiveProjectButton } from './Buttons';
@@ -94,18 +93,15 @@ export default function HeroSection() {
       </div>
 
       {/* Centered Split Headline (centered above avatar on mobile, split around avatar on sm+) */}
-      <div className="relative flex-1 flex flex-col sm:flex-row items-center justify-center px-4 md:px-10 py-3 sm:py-0 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
-          className="relative z-10 w-full"
-        >
-          <h1 className="font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap w-full flex items-center justify-center gap-2 sm:gap-0 sm:grid sm:grid-cols-2 text-[10vw] sm:text-[7.8vw] md:text-[8vw] lg:text-[8.2vw] select-none">
-            <span className="hero-heading sm:pr-24 md:pr-32 lg:pr-36 sm:text-right">Hi, i’m</span>
-            <span className="hero-heading sm:pl-24 md:pl-32 lg:pl-36 sm:text-left">bharat</span>
-          </h1>
-        </motion.div>
+      <div className="relative z-10 flex-1 flex flex-col sm:flex-row items-center justify-center px-4 md:px-10 py-3 sm:py-0 w-full">
+        <h1 className="font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap w-full flex items-center justify-center gap-2 sm:gap-0 sm:grid sm:grid-cols-2 text-[10vw] sm:text-[7.8vw] md:text-[8vw] lg:text-[8.2vw] select-none">
+          <span className="hero-heading inline-block sm:pr-24 md:pr-32 lg:pr-36 sm:text-right">
+            Hi, i’m
+          </span>
+          <span className="hero-heading inline-block sm:pl-24 md:pl-32 lg:pl-36 sm:text-left">
+            bharat
+          </span>
+        </h1>
       </div>
 
       {/* Layer 2 (z-20): Transparent Cutout Avatar + Ambient Glow */}
