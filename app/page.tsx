@@ -1,25 +1,19 @@
-import dynamic from 'next/dynamic';
-import ClientShell from './components/ClientShell';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import HeroSection from './components/Hero';
+import MarqueeSection from './components/MarqueeSection';
+import AboutSection from './components/About';
+import SkillsSection from './components/Skills';
+import ProjectsSection from './components/Projects';
+import ContactSection from './components/Contact';
 
 export default function Home() {
   return (
-    <ClientShell>
-      <main className="relative bg-transparent min-h-screen z-10">
-        <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Contact />
-        <Footer />
-      </main>
-    </ClientShell>
+    <main className="relative bg-[#0C0C0C] min-h-screen" style={{ overflowX: 'clip' }}>
+      <HeroSection />
+      <MarqueeSection />
+      <AboutSection />
+      <SkillsSection />
+      <ProjectsSection />
+      <ContactSection />
+    </main>
   );
 }

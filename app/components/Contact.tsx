@@ -1,254 +1,298 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import {
-  FaGithub,
-  FaLinkedin,
-  FaExternalLinkAlt,
-  FaPhoneAlt,
-  FaEnvelope,
-  FaCopy,
-  FaCheck
-} from 'react-icons/fa';
+import React, { useState } from 'react';
+import { Mail, Phone, FileText, Copy, Check, ArrowUpRight } from 'lucide-react';
+import FadeIn from './FadeIn';
+import { ContactButton, LiveProjectButton } from './Buttons';
+import GalaxyBackground from './GalaxyBackground';
 
-export default function Contact() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-100px' });
-  
+function GithubIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+const RESUME_URL = 'https://drive.google.com/drive/folders/11SBFpfS5OMElKp8RXitH2MGMO3mWVqoS';
+
+export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'success'>('idle');
-  const [copiedType, setCopiedType] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const handleCopy = (text: string, type: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedType(type);
-    setTimeout(() => setCopiedType(null), 2500);
+  const handleCopy = (value: string, key: string) => {
+    navigator.clipboard.writeText(value);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
 
     const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`);
     const body = encodeURIComponent(
-      `Hello Bharat,\n\n${form.message}\n\n---\nSender Name: ${form.name}\nSender Email: ${form.email}`
+      `Hello Bharat,\n\n${form.message}\n\n---\nSender: ${form.name}\nEmail: ${form.email}`
     );
-    const mailtoUrl = `mailto:bharatnanda184@gmail.com?subject=${subject}&body=${body}`;
-
-    // Open user's email client with pre-filled message
-    window.location.href = mailtoUrl;
-
-    setStatus('success');
+    window.location.href = `mailto:bharatnanda184@gmail.com?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
-    <section id="contact" className="py-32 bg-transparent text-slate-900 dark:text-white px-6 border-t border-slate-200/80 dark:border-white/10 transition-colors">
-      <motion.div 
-        ref={ref} 
-        initial={{ opacity: 0, scale: 0.85, y: 50 }}
-        animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-6xl mx-auto backdrop-blur-sm p-6 rounded-2xl"
-      >
-        <div className="mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold uppercase tracking-widest text-transparent bg-clip-text bg-linear-to-r from-cyan-400 via-blue-500 to-rose-400">
-            Contact
+    <footer
+      id="contact"
+      className="relative bg-[#0C0C0C] border-t border-[#D7E2EA]/15 px-5 sm:px-8 md:px-10 py-24 sm:py-32 overflow-hidden"
+    >
+      <GalaxyBackground />
+      <div className="relative z-10 max-w-6xl mx-auto">
+        <FadeIn delay={0} y={40}>
+          <h2
+            className="hero-heading font-black uppercase leading-none tracking-tight"
+            style={{ fontSize: 'clamp(2.8rem, 9vw, 130px)' }}
+          >
+            Let’s work together.
           </h2>
-          <p className="text-slate-600 dark:text-gray-400 text-sm font-mono mt-2">
-            Let's discuss new opportunities, engineering collaborations, or AI systems.
+        </FadeIn>
+
+        <FadeIn delay={0.1} y={20}>
+          <p className="text-[#D7E2EA]/80 max-w-2xl text-base sm:text-lg mt-4">
+            I&apos;m actively looking for Software Engineering and AI Engineer opportunities. Reach out directly or drop a message through the form.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="grid md:grid-cols-12 gap-12 lg:gap-16">
-          {/* Left Column: Direct Info & Socials */}
-          <div className="md:col-span-5 flex flex-col justify-between">
-            <div>
-              <h3 className="text-2xl md:text-3xl font-semibold mb-4 text-slate-900 dark:text-white">
-                Let's work together.
-              </h3>
-              <p className="text-slate-600 dark:text-gray-400 leading-relaxed mb-8 text-sm">
-                I'm actively looking for Software Engineering and AI Engineer opportunities. Reach out directly or drop a message through the form.
-              </p>
-
-              <div className="space-y-3 font-mono text-xs">
-                {/* Email Item with 1-click Copy */}
-                <div className="p-3.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 hover:border-cyan-500/50 shadow-2xs transition-all">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-16">
+          {/* Left Column: Direct Channels & Resume */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+            <div className="flex flex-col gap-4">
+              {/* Email */}
+              <FadeIn delay={0.15} y={20}>
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#D7E2EA]/20 bg-[#121212] px-5 py-4 hover:border-[#D7E2EA]/50 transition-colors">
                   <a
                     href="mailto:bharatnanda184@gmail.com"
-                    className="flex items-center gap-3 text-slate-700 dark:text-gray-300 hover:text-slate-950 dark:hover:text-white transition-colors truncate"
+                    className="flex items-center gap-3.5 text-[#D7E2EA] hover:opacity-80 transition-opacity truncate"
                   >
-                    <FaEnvelope className="text-cyan-600 dark:text-cyan-400 text-sm shrink-0" />
-                    <span className="truncate">bharatnanda184@gmail.com</span>
+                    <Mail className="w-5 h-5 shrink-0 text-[#BBCCD7]" />
+                    <span className="text-sm sm:text-base font-medium truncate">
+                      bharatnanda184@gmail.com
+                    </span>
                   </a>
                   <button
                     type="button"
                     onClick={() => handleCopy('bharatnanda184@gmail.com', 'email')}
-                    className="p-1.5 rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0 cursor-pointer"
-                    title="Copy Email"
+                    aria-label="Copy Email"
+                    className="p-2 rounded-xl border border-[#D7E2EA]/20 text-[#D7E2EA]/80 hover:bg-[#D7E2EA]/10 transition-colors cursor-pointer shrink-0"
                   >
-                    {copiedType === 'email' ? (
-                      <span className="flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                        <FaCheck /> Copied
-                      </span>
+                    {copiedKey === 'email' ? (
+                      <Check className="w-4 h-4 text-emerald-400" />
                     ) : (
-                      <FaCopy className="text-xs" />
+                      <Copy className="w-4 h-4" />
                     )}
                   </button>
                 </div>
+              </FadeIn>
 
-                {/* Phone Item with 1-click Copy */}
-                <div className="p-3.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 hover:border-emerald-500/50 shadow-2xs transition-all">
+              {/* Phone */}
+              <FadeIn delay={0.2} y={20}>
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#D7E2EA]/20 bg-[#121212] px-5 py-4 hover:border-[#D7E2EA]/50 transition-colors">
                   <a
                     href="tel:+918607728601"
-                    className="flex items-center gap-3 text-slate-700 dark:text-gray-300 hover:text-slate-950 dark:hover:text-white transition-colors"
+                    className="flex items-center gap-3.5 text-[#D7E2EA] hover:opacity-80 transition-opacity truncate"
                   >
-                    <FaPhoneAlt className="text-emerald-600 dark:text-emerald-400 text-xs shrink-0" />
-                    <span>+91 86077 28601</span>
+                    <Phone className="w-5 h-5 shrink-0 text-[#BBCCD7]" />
+                    <span className="text-sm sm:text-base font-medium truncate">
+                      +91 86077 28601
+                    </span>
                   </a>
                   <button
                     type="button"
-                    onClick={() => handleCopy('+918607728601', 'phone')}
-                    className="p-1.5 rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/15 text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0 cursor-pointer"
-                    title="Copy Phone"
+                    onClick={() => handleCopy('+91 86077 28601', 'phone')}
+                    aria-label="Copy Phone"
+                    className="p-2 rounded-xl border border-[#D7E2EA]/20 text-[#D7E2EA]/80 hover:bg-[#D7E2EA]/10 transition-colors cursor-pointer shrink-0"
                   >
-                    {copiedType === 'phone' ? (
-                      <span className="flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                        <FaCheck /> Copied
-                      </span>
+                    {copiedKey === 'phone' ? (
+                      <Check className="w-4 h-4 text-emerald-400" />
                     ) : (
-                      <FaCopy className="text-xs" />
+                      <Copy className="w-4 h-4" />
                     )}
                   </button>
                 </div>
+              </FadeIn>
 
-                {/* GitHub */}
+              {/* GitHub */}
+              <FadeIn delay={0.25} y={20}>
                 <a
                   href="https://github.com/bharatnanda001"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center gap-3 text-slate-700 dark:text-gray-300 hover:text-slate-950 dark:hover:text-white hover:border-purple-500/50 shadow-2xs transition-all"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#D7E2EA]/20 bg-[#121212] px-5 py-4 text-[#D7E2EA] hover:border-[#D7E2EA]/50 transition-colors"
                 >
-                  <FaGithub className="text-purple-600 dark:text-purple-400 text-sm shrink-0" />
-                  <span>github.com/bharatnanda001</span>
-                  <FaExternalLinkAlt className="text-[10px] ml-auto text-slate-400 dark:text-gray-500" />
+                  <div className="flex items-center gap-3.5 truncate">
+                    <GithubIcon className="w-5 h-5 shrink-0 text-[#BBCCD7]" />
+                    <span className="text-sm sm:text-base font-medium truncate">
+                      github.com/bharatnanda001
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 shrink-0 text-[#D7E2EA]/70" />
                 </a>
+              </FadeIn>
 
-                {/* LinkedIn */}
+              {/* LinkedIn */}
+              <FadeIn delay={0.3} y={20}>
                 <a
-                  href="https://www.linkedin.com/in/bharat-nanda-01648028a/"
+                  href="https://linkedin.com/in/bharat-nanda"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center gap-3 text-slate-700 dark:text-gray-300 hover:text-slate-950 dark:hover:text-white hover:border-blue-500/50 shadow-2xs transition-all"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#D7E2EA]/20 bg-[#121212] px-5 py-4 text-[#D7E2EA] hover:border-[#D7E2EA]/50 transition-colors"
                 >
-                  <FaLinkedin className="text-blue-600 dark:text-blue-400 text-sm shrink-0" />
-                  <span>linkedin.com/in/bharat-nanda</span>
-                  <FaExternalLinkAlt className="text-[10px] ml-auto text-slate-400 dark:text-gray-500" />
+                  <div className="flex items-center gap-3.5 truncate">
+                    <LinkedinIcon className="w-5 h-5 shrink-0 text-[#BBCCD7]" />
+                    <span className="text-sm sm:text-base font-medium truncate">
+                      linkedin.com/in/bharat-nanda
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 shrink-0 text-[#D7E2EA]/70" />
                 </a>
-
-                {/* Resume Folder */}
-                <a
-                  href="https://drive.google.com/drive/folders/11SBFpfS5OMElKp8RXitH2MGMO3mWVqoS"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center gap-3 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 shadow-2xs transition-all"
-                >
-                  <FaExternalLinkAlt className="text-cyan-600 dark:text-cyan-400 text-xs shrink-0" />
-                  <span className="font-semibold">View Resume (Google Drive)</span>
-                  <span className="text-[10px] uppercase font-mono ml-auto bg-cyan-500/20 px-2 py-0.5 rounded-full">
-                    PDF
-                  </span>
-                </a>
-              </div>
+              </FadeIn>
             </div>
+
+            <FadeIn delay={0.35} y={20}>
+              <LiveProjectButton
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full"
+              >
+                <FileText className="w-4 h-4" />
+                <span>View Resume (Google Drive) [PDF]</span>
+              </LiveProjectButton>
+            </FadeIn>
           </div>
 
-          {/* Right Column: Working Interactive Form */}
-          <div className="md:col-span-7">
-            <motion.form
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              onSubmit={handleSubmit}
-              className="bg-white/85 dark:bg-white/5 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-2xl p-8 space-y-6 shadow-sm dark:shadow-none transition-colors"
-            >
-              <h4 className="text-lg font-semibold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-400 animate-pulse"></span>
-                Send a Direct Message
-              </h4>
+          {/* Right Column: Direct Message Form */}
+          <div className="lg:col-span-7">
+            <FadeIn delay={0.2} y={25}>
+              <div className="rounded-[36px] border-2 border-[#D7E2EA]/30 bg-[#121212] p-6 sm:p-10">
+                <h3 className="uppercase font-bold tracking-wider text-[#D7E2EA] text-xl mb-6">
+                  Send a Direct Message
+                </h3>
 
-              {status === 'success' && (
-                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono space-y-2">
-                  <div className="flex items-center gap-2 font-bold">
-                    <FaCheck /> Message generated successfully!
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="contact-name"
+                      className="text-xs uppercase tracking-widest text-[#D7E2EA]/70 font-medium"
+                    >
+                      Your Name *
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      placeholder="e.g. Alex Smith"
+                      className="w-full bg-[#0C0C0C] border border-[#D7E2EA]/25 focus:border-[#D7E2EA] rounded-2xl px-5 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/35 outline-none transition-colors"
+                    />
                   </div>
-                  <p className="text-slate-600 dark:text-gray-300">
-                    Your email client should have opened with your draft pre-filled. If not, click below to email directly:
-                  </p>
-                  <a
-                    href={`mailto:bharatnanda184@gmail.com?subject=${encodeURIComponent(
-                      `Portfolio Inquiry from ${form.name}`
-                    )}&body=${encodeURIComponent(form.message)}`}
-                    className="inline-block underline font-semibold text-emerald-700 dark:text-emerald-400 hover:opacity-80"
-                  >
-                    Click to Open Email Draft ↗
-                  </a>
-                </div>
-              )}
 
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-gray-400 mb-2">
-                  Your Name <span className="text-cyan-600 dark:text-cyan-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Alex Smith"
-                  required
-                  value={form.name}
-                  onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  className="w-full bg-slate-50 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500 dark:focus:ring-cyan-400 transition-all"
-                />
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="contact-email"
+                      className="text-xs uppercase tracking-widest text-[#D7E2EA]/70 font-medium"
+                    >
+                      Your Email Address *
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      placeholder="alex@company.com"
+                      className="w-full bg-[#0C0C0C] border border-[#D7E2EA]/25 focus:border-[#D7E2EA] rounded-2xl px-5 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/35 outline-none transition-colors"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-xs uppercase tracking-widest text-[#D7E2EA]/70 font-medium"
+                    >
+                      Message *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      placeholder="Hi Bharat, I'd love to connect regarding an opportunity or project..."
+                      className="w-full bg-[#0C0C0C] border border-[#D7E2EA]/25 focus:border-[#D7E2EA] rounded-2xl px-5 py-4 text-[#D7E2EA] placeholder:text-[#D7E2EA]/35 outline-none transition-colors resize-none"
+                    />
+                  </div>
+
+                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <ContactButton type="submit" className="w-full sm:w-auto">
+                      Send Message
+                    </ContactButton>
+
+                    {submitted && (
+                      <span className="text-xs uppercase tracking-wider text-emerald-400 font-medium">
+                        Opening your email client to send message!
+                      </span>
+                    )}
+                  </div>
+                </form>
               </div>
-
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-gray-400 mb-2">
-                  Your Email Address <span className="text-cyan-600 dark:text-cyan-400">*</span>
-                </label>
-                <input
-                  type="email"
-                  placeholder="alex@company.com"
-                  required
-                  value={form.email}
-                  onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                  className="w-full bg-slate-50 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500 dark:focus:ring-cyan-400 transition-all"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-gray-400 mb-2">
-                  Message <span className="text-cyan-600 dark:text-cyan-400">*</span>
-                </label>
-                <textarea
-                  placeholder="Hi Bharat, I'd love to connect regarding an opportunity or project..."
-                  required
-                  rows={4}
-                  value={form.message}
-                  onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                  className="w-full bg-slate-50 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-cyan-500 dark:focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500 dark:focus:ring-cyan-400 transition-all resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3.5 px-6 rounded-xl bg-linear-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-medium text-sm tracking-wider uppercase hover:opacity-95 shadow-md hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Send Message</span>
-                <FaEnvelope className="text-xs" />
-              </button>
-            </motion.form>
+            </FadeIn>
           </div>
         </div>
-      </motion.div>
-    </section>
+
+        <div className="mt-20 pt-8 border-t border-[#D7E2EA]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs uppercase tracking-widest text-[#D7E2EA]/50">
+          <span>© {new Date().getFullYear()} Bharat Nanda (BN)</span>
+          <span className="inline-flex items-center gap-2.5">
+            <span>AI Engineer &amp; Full Stack Developer</span>
+            <span
+              role="img"
+              aria-label="Black Lion"
+              className="text-lg leading-none grayscale brightness-75 contrast-150 drop-shadow-[0_0_8px_rgba(255,255,255,0.3)] select-none"
+            >
+              🦁
+            </span>
+          </span>
+        </div>
+      </div>
+    </footer>
   );
 }

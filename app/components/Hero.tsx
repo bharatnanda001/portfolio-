@@ -1,71 +1,205 @@
 'use client';
 
-import { motion, Variants } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaExternalLinkAlt } from 'react-icons/fa';
+import React, { useRef, useState } from 'react';
+import FadeIn from './FadeIn';
+import Magnet from './Magnet';
+import { ContactButton, LiveProjectButton } from './Buttons';
+import GalaxyBackground from './GalaxyBackground';
 
-const stagger: Variants = { show: { transition: { staggerChildren: 0.1 } } };
-const item: Variants = { hidden: { opacity: 0, y: 15 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } };
+const RESUME_URL = 'https://drive.google.com/drive/folders/11SBFpfS5OMElKp8RXitH2MGMO3mWVqoS';
 
-export default function Hero() {
+const navLinks = [
+  { label: 'About', href: '#about', external: false },
+  { label: 'Skills', href: '#skills', external: false },
+  { label: 'Projects', href: '#projects', external: false },
+  { label: 'Contact', href: '#contact', external: false },
+  { label: 'Resume ↗', href: RESUME_URL, external: true },
+];
+
+export default function HeroSection() {
+  const avatarRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, scale: 1 });
+  const [activeNav, setActiveNav] = useState<string | null>(null);
+
+  const handleAvatarMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!avatarRef.current) return;
+    const rect = avatarRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+
+    const rotateX = (y / (rect.height / 2)) * -12;
+    const rotateY = (x / (rect.width / 2)) * 12;
+
+    setTilt({ rotateX, rotateY, scale: 1.05 });
+  };
+
+  const handleAvatarMouseLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0, scale: 1 });
+  };
+
   return (
-    <section id="home" className="relative min-h-screen flex flex-col items-center justify-center bg-transparent px-6">
-      <motion.div
-        variants={stagger}
-        initial="hidden"
-        animate="show"
-        className="max-w-4xl w-full text-left md:text-center mt-20"
-      >
-        <motion.p variants={item} className="text-xs md:text-sm font-mono uppercase tracking-widest text-slate-500 dark:text-gray-400 mb-6 flex items-center md:justify-center gap-2">
-          <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
-          Available for new opportunities
-        </motion.p>
-        
-        <motion.h1 variants={item} className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-cyan-400 via-blue-500 to-rose-400 animate-gradient mb-6 leading-tight">
-          Bharat Nanda
-        </motion.h1>
-        
-        <motion.h2 variants={item} className="text-2xl md:text-3xl text-slate-700 dark:text-gray-300 font-light mb-8 max-w-2xl md:mx-auto">
-          AI Engineer &amp; Full Stack Developer building scalable, intelligent systems.
-        </motion.h2>
-        
-        <motion.div variants={item} className="flex flex-wrap gap-4 items-center justify-start md:justify-center mt-10">
-          <a
-            href="#projects"
-            className="px-6 py-3 bg-slate-900 text-white dark:bg-white/10 dark:text-white border border-slate-800 dark:border-white/20 rounded-full text-sm font-medium hover:bg-slate-800 dark:hover:bg-white/20 transition-all inline-flex items-center justify-center shadow-md dark:shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:dark:shadow-[0_0_25px_rgba(255,255,255,0.2)]"
-          >
-            View Projects
-          </a>
-          <a
-            href="https://drive.google.com/drive/folders/11SBFpfS5OMElKp8RXitH2MGMO3mWVqoS"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 border border-slate-300 dark:border-white/20 text-slate-800 dark:text-white bg-white/70 dark:bg-transparent rounded-full text-sm font-medium hover:border-slate-400 dark:hover:border-white/50 hover:bg-slate-100 dark:hover:bg-white/5 transition-all inline-flex items-center gap-2 shadow-xs"
-          >
-            <span>Resume</span>
-            <FaExternalLinkAlt className="text-xs" />
-          </a>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/bharatnanda001"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 border border-slate-300 dark:border-white/20 text-slate-700 dark:text-gray-300 hover:text-slate-950 dark:hover:text-white bg-white/70 dark:bg-transparent rounded-full hover:border-slate-400 dark:hover:border-white/50 hover:bg-slate-100 dark:hover:bg-white/5 transition-all inline-flex items-center justify-center shadow-xs"
-              aria-label="GitHub Profile"
-            >
-              <FaGithub className="text-lg" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/bharat-nanda-01648028a/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 border border-slate-300 dark:border-white/20 text-slate-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white bg-white/70 dark:bg-transparent rounded-full hover:border-slate-400 dark:hover:border-white/50 hover:bg-slate-100 dark:hover:bg-white/5 transition-all inline-flex items-center justify-center shadow-xs"
-              aria-label="LinkedIn Profile"
-            >
-              <FaLinkedin className="text-lg" />
-            </a>
+    <section
+      id="hero"
+      className="relative min-h-screen sm:h-screen flex flex-col justify-between bg-[#0C0C0C]"
+      style={{ overflowX: 'clip' }}
+    >
+      {/* Twinkling Starfield & Galaxy Background (z-0) */}
+      <GalaxyBackground />
+
+      {/* Top Navbar */}
+      <FadeIn delay={0} y={-20} as="nav" className="relative z-40 w-full px-4 sm:px-6 md:px-10 pt-5 sm:pt-6 md:pt-8">
+        <div className="flex items-center justify-between gap-2 w-full">
+          {navLinks.map((link) => {
+            const isActive = activeNav === link.label;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                onClick={() => setActiveNav(link.label)}
+                className={`group relative font-[var(--font-cursive)] italic font-semibold tracking-wide text-base sm:text-2xl md:text-3xl lg:text-[2rem] transition-all duration-300 hover:scale-105 active:scale-95 ${
+                  isActive
+                    ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-red-400 drop-shadow-[0_0_16px_rgba(96,165,250,0.85)]'
+                    : 'text-[#D7E2EA] hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-blue-400 hover:via-indigo-300 hover:to-red-400 hover:drop-shadow-[0_0_14px_rgba(96,165,250,0.8)] active:drop-shadow-[0_0_18px_rgba(248,113,113,0.95)]'
+                }`}
+              >
+                {link.label}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -bottom-1 left-0 h-[2px] rounded-full bg-gradient-to-r from-blue-400 to-red-400 shadow-[0_0_10px_rgba(96,165,250,0.8)] transition-all duration-300 ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
+              </a>
+            );
+          })}
+        </div>
+      </FadeIn>
+
+      {/* Availability Pill (cleanly below navbar, above avatar head) */}
+      <div className="relative z-30 flex justify-center px-4 sm:px-6 md:px-10 pt-5 sm:pt-6 mb-2 sm:mb-6">
+        <FadeIn delay={0.08} y={12}>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#D7E2EA]/90 font-medium">
+              AVAILABLE FOR NEW OPPORTUNITIES
+            </span>
           </div>
-        </motion.div>
-      </motion.div>
+        </FadeIn>
+      </div>
+
+      {/* Centered Split Headline (Avatar sits cleanly in center gap on sm+, and flows cleanly below on mobile) */}
+      <div className="relative flex-1 flex flex-col sm:flex-row items-center justify-center px-4 md:px-10 py-2 sm:py-0">
+        <div className="relative z-10 overflow-hidden w-full">
+          <FadeIn delay={0.15} y={40}>
+            <h1 className="font-black uppercase tracking-tight leading-[0.92] whitespace-nowrap w-full grid grid-cols-2 items-center text-[8.5vw] sm:text-[7.8vw] md:text-[8vw] lg:text-[8.2vw] select-none">
+              <span className="hero-heading pr-4 sm:pr-24 md:pr-32 lg:pr-36 text-right">Hi, i’m</span>
+              <span className="hero-heading pl-4 sm:pl-24 md:pl-32 lg:pl-36 text-left">bharat</span>
+            </h1>
+          </FadeIn>
+        </div>
+      </div>
+
+      {/* Layer 2 (z-20): Transparent Cutout Avatar + Ambient Glow */}
+      <div className="relative mx-auto -mt-4 mb-2 sm:my-0 sm:absolute sm:left-1/2 sm:-translate-x-1/2 z-20 sm:bottom-8 md:bottom-10 w-[210px] sm:w-[335px] md:w-[400px] lg:w-[470px]">
+        <FadeIn delay={0.6} y={30}>
+          <Magnet
+            padding={150}
+            strength={3}
+            activeTransition="transform 0.3s ease-out"
+            inactiveTransition="transform 0.6s ease-in-out"
+          >
+            <div
+              ref={avatarRef}
+              onMouseMove={handleAvatarMouseMove}
+              onMouseLeave={handleAvatarMouseLeave}
+              className="avatar-container relative w-full flex items-end justify-center"
+            >
+              {/* Soft ambient glow strictly on background div */}
+              <div className="absolute inset-4 -z-10 rounded-full bg-gradient-to-tr from-blue-600/25 via-indigo-500/15 to-red-600/20 blur-[110px]" />
+
+              <img
+                src="/avatar-cutout.png"
+                alt="Bharat Nanda — Developer Bitmoji Avatar"
+                loading="eager"
+                className="avatar-image w-full h-auto object-contain"
+                style={{
+                  transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale(${tilt.scale})`,
+                  maskImage: 'linear-gradient(to bottom, black 75%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 75%, transparent 100%)',
+                }}
+              />
+            </div>
+          </Magnet>
+        </FadeIn>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="relative z-30 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 pb-10 sm:pb-12 px-6 md:px-10">
+        <FadeIn delay={0.35} y={20}>
+          <div className="relative pl-4 sm:pl-5 max-w-[360px] sm:max-w-[480px] md:max-w-[560px] font-[var(--font-inter)]">
+            {/* Far-left 2px glowing vertical gradient accent line */}
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-0.5 bottom-0.5 w-[2.5px] rounded-full bg-gradient-to-b from-blue-400 via-indigo-400 to-red-500/70 shadow-[0_0_12px_rgba(59,130,246,0.55)]"
+            />
+
+            <div className="flex flex-col gap-2.5">
+              {/* Main Title with pulsing green active dot */}
+              <div className="flex items-center gap-3">
+                <span className="relative flex h-3 w-3 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500 shadow-[0_0_12px_rgba(34,197,94,0.6)]" />
+                </span>
+                <p className="text-white font-bold text-base sm:text-xl md:text-2xl leading-snug tracking-tight">
+                  Software Engineering, AI &amp;{' '}
+                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-red-400">
+                    Full Stack
+                  </span>{' '}
+                  Developer
+                </p>
+              </div>
+
+              {/* Sub-text with tiny custom AI node vector icon */}
+              <div className="flex items-center gap-2.5">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 text-zinc-400"
+                >
+                  <circle cx="8" cy="3" r="1.5" stroke="currentColor" strokeWidth="1.25" />
+                  <circle cx="3" cy="12" r="1.5" stroke="currentColor" strokeWidth="1.25" />
+                  <circle cx="13" cy="12" r="1.5" stroke="currentColor" strokeWidth="1.25" />
+                  <path
+                    d="M7.2 4.3L3.8 10.7M8.8 4.3L12.2 10.7M4.5 12H11.5"
+                    stroke="currentColor"
+                    strokeWidth="1.15"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <p className="text-zinc-400 font-medium text-sm sm:text-base md:text-lg leading-relaxed tracking-wide">
+                  Building scalable, intelligent systems.
+                </p>
+              </div>
+            </div>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={0.5} y={20}>
+          <div className="flex items-center gap-3 sm:gap-4">
+            <LiveProjectButton href="#projects">
+              View Projects ↓
+            </LiveProjectButton>
+            <ContactButton href="#contact">Contact Me</ContactButton>
+          </div>
+        </FadeIn>
+      </div>
     </section>
   );
 }

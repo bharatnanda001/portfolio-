@@ -1,112 +1,206 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --color-background: var(--bg-color);
-  --color-foreground: var(--text-color);
-  --color-accent: #3b82f6;
-  --color-muted: var(--muted-color);
-  --color-border: var(--border-color);
-  
-  --font-sans: var(--font-montserrat);
-  --font-serif: var(--font-serif);
-}
-
-:root {
-  --bg-color: #050505;
-  --text-color: #ffffff;
-  --muted-color: #94a3b8;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --card-bg-hover: rgba(255, 255, 255, 0.08);
-  --card-border: rgba(255, 255, 255, 0.1);
-  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
-  --input-bg: rgba(255, 255, 255, 0.05);
-  --input-border: rgba(255, 255, 255, 0.1);
-  --tag-bg: rgba(255, 255, 255, 0.05);
-  --tag-border: rgba(255, 255, 255, 0.1);
-  --tag-text: #cbd5e1;
-  --sub-text: #94a3b8;
-  --nav-bg: rgba(0, 0, 0, 0.85);
-  --nav-border: rgba(255, 255, 255, 0.1);
-}
-
-html.light {
-  --bg-color: #f8fafc;
-  --text-color: #0f172a;
-  --muted-color: #475569;
-  --border-color: rgba(226, 232, 240, 0.9);
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-bg-hover: rgba(255, 255, 255, 0.98);
-  --card-border: rgba(203, 213, 225, 0.8);
-  --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
-  --input-bg: rgba(255, 255, 255, 0.95);
-  --input-border: rgba(203, 213, 225, 0.9);
-  --tag-bg: rgba(241, 245, 249, 0.95);
-  --tag-border: rgba(226, 232, 240, 0.9);
-  --tag-text: #334155;
-  --sub-text: #64748b;
-  --nav-bg: rgba(255, 255, 255, 0.85);
-  --nav-border: rgba(226, 232, 240, 0.8);
+  --font-sans: var(--font-kanit), "Kanit", sans-serif;
 }
 
 @layer base {
-  body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: var(--font-sans), sans-serif;
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body,
+  #root {
+    background-color: #0C0C0C;
+    color: #D7E2EA;
+    font-family: var(--font-kanit), "Kanit", sans-serif;
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .animate-gradient {
-    background-size: 300%;
-    animation: animatedgradient 6s ease infinite alternate;
-  }
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-@keyframes animatedgradient {
+::selection {
+  background-color: rgba(182, 0, 168, 0.3);
+  color: #ffffff;
+}
+
+:root {
+  --float-duration: 4.5s;
+  --float-height: -12px;
+}
+
+.avatar-container {
+  display: inline-block;
+  position: relative;
+  perspective: 1000px;
+  cursor: pointer;
+  will-change: transform;
+  animation: floatAntiGravity var(--float-duration) ease-in-out infinite;
+}
+
+@keyframes floatAntiGravity {
   0% {
-    background-position: 0% 50%;
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateY(var(--float-height)) rotate(1deg);
   }
   100% {
-    background-position: 0% 50%;
+    transform: translateY(0) rotate(0deg);
   }
 }
 
-/* Minimalist selection style */
-::selection {
-  background-color: rgba(59, 130, 246, 0.25);
-  color: inherit;
+.avatar-image {
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+  will-change: transform, filter;
 }
 
-/* Custom minimal scrollbar */
+.avatar-container:hover {
+  animation-play-state: paused;
+}
+
+.avatar-container:active .avatar-image {
+  transform: scale(0.98) translateY(2px) !important;
+  transition: transform 0.1s ease;
+}
+
+@keyframes galaxyTwinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes galaxyDriftSlow {
+  0% {
+    transform: translate3d(-14px, 8px, 0);
+  }
+  50% {
+    transform: translate3d(16px, -12px, 0);
+  }
+  100% {
+    transform: translate3d(-14px, 8px, 0);
+  }
+}
+
+@keyframes galaxyDriftMed {
+  0% {
+    transform: translate3d(18px, -10px, 0);
+  }
+  50% {
+    transform: translate3d(-20px, 14px, 0);
+  }
+  100% {
+    transform: translate3d(18px, -10px, 0);
+  }
+}
+
+@keyframes galaxyDriftFast {
+  0% {
+    transform: translate3d(-10px, -16px, 0);
+  }
+  50% {
+    transform: translate3d(22px, 16px, 0);
+  }
+  100% {
+    transform: translate3d(-10px, -16px, 0);
+  }
+}
+
+@keyframes galaxyShoot {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.85;
+  }
+  14% {
+    transform: translate3d(-420px, 220px, 0) rotate(-28deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-420px, 220px, 0) rotate(-28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes planetFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0);
+  }
+}
+
+.galaxy-twinkle {
+  animation: galaxyTwinkle var(--twinkle-dur, 3.5s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.galaxy-drift-0 {
+  animation: galaxyDriftSlow 32s ease-in-out infinite;
+}
+
+.galaxy-drift-1 {
+  animation: galaxyDriftMed 24s ease-in-out infinite;
+}
+
+.galaxy-drift-2 {
+  animation: galaxyDriftFast 18s ease-in-out infinite;
+}
+
+.galaxy-shoot {
+  animation: galaxyShoot var(--shoot-dur, 10s) linear var(--shoot-delay, 2s) infinite;
+}
+
+.galaxy-planet {
+  animation: planetFloat var(--planet-dur, 8s) ease-in-out var(--planet-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-twinkle,
+  .galaxy-shoot,
+  .galaxy-planet {
+    animation: none !important;
+  }
+  .galaxy-shoot {
+    display: none !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: var(--bg-color);
+  background: #0C0C0C;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #2a2d33;
   border-radius: 4px;
 }
-html.light ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-html.light ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #474c56;
 }

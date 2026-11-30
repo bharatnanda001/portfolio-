@@ -1,41 +1,49 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Montserrat } from "next/font/google";
+import { Kanit, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "./context/ThemeContext";
 
-const serif = Playfair_Display({
-  variable: "--font-serif",
+const kanit = Kanit({
+  variable: "--font-kanit",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const cursive = Cormorant_Garamond({
+  variable: "--font-cursive",
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "Bharat Nanda — AI Engineer & Full Stack Developer",
   description:
-    "Portfolio of Bharat Nanda — AI Engineer specializing in RAG systems, scalable backend architecture, and modern web experiences.",
+    "AI Engineer & Full Stack Developer building scalable, intelligent systems.",
   keywords: [
     "Bharat Nanda",
     "AI Engineer",
     "Full Stack Developer",
-    "RAG Systems",
-    "FastAPI",
     "Next.js",
+    "FastAPI",
+    "Node.js",
     "Portfolio",
   ],
   authors: [{ name: "Bharat Nanda" }],
   openGraph: {
     title: "Bharat Nanda — AI Engineer & Full Stack Developer",
     description:
-      "Building AI Systems That Feel Like The Future. AI Engineer specializing in RAG systems, scalable backend architecture, and modern web experiences.",
+      "AI Engineer & Full Stack Developer building scalable, intelligent systems.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bharat Nanda — AI Engineer",
+    title: "Bharat Nanda — AI Engineer & Full Stack Developer",
   },
 };
 
@@ -45,9 +53,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${serif.variable} ${montserrat.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen overflow-x-hidden font-sans">
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="en" className={`${kanit.variable} ${inter.variable} ${cursive.variable}`}>
+      <body className="min-h-screen bg-[#0C0C0C] text-[#D7E2EA] font-sans">
+        <div id="root" className="min-h-screen bg-[#0C0C0C]">
+          {children}
+        </div>
       </body>
     </html>
   );
