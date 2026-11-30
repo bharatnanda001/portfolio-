@@ -138,19 +138,77 @@ export default function AboutSection() {
         />
       </FadeIn>
 
-      {/* Bottom-left 3D asset */}
+      {/* Bottom-left 3D Laptop */}
       <FadeIn
         delay={0.25}
         x={-80}
         y={0}
         duration={0.9}
-        className="pointer-events-none select-none absolute bottom-[6%] sm:bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[72px] sm:w-[140px] md:w-[180px] opacity-55 sm:opacity-100 z-10"
+        className="pointer-events-none select-none absolute bottom-[6%] sm:bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[88px] sm:w-[155px] md:w-[195px] opacity-70 sm:opacity-100 z-10"
       >
-        <img
-          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
-          alt="Decorative 3D shape"
-          className="w-full h-auto object-contain"
-        />
+        <svg
+          viewBox="0 0 220 160"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-auto -rotate-6 drop-shadow-[0_12px_28px_rgba(99,102,241,0.35)]"
+        >
+          <defs>
+            <linearGradient id="lidGrad" x1="30" y1="14" x2="190" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#312e81" />
+              <stop offset="50%" stopColor="#1e1b4b" />
+              <stop offset="100%" stopColor="#0f172a" />
+            </linearGradient>
+            <linearGradient id="screenGlow" x1="40" y1="22" x2="180" y2="104" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0f172a" />
+              <stop offset="55%" stopColor="#1e1b4b" />
+              <stop offset="100%" stopColor="#3b0764" />
+            </linearGradient>
+            <linearGradient id="baseGrad" x1="12" y1="112" x2="208" y2="138" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#818cf8" />
+              <stop offset="50%" stopColor="#c084fc" />
+              <stop offset="100%" stopColor="#38bdf8" />
+            </linearGradient>
+          </defs>
+
+          {/* Laptop Lid / Frame */}
+          <rect
+            x="32"
+            y="14"
+            width="156"
+            height="98"
+            rx="10"
+            fill="url(#lidGrad)"
+            stroke="url(#baseGrad)"
+            strokeWidth="2.5"
+          />
+
+          {/* Inner Display */}
+          <rect x="40" y="22" width="140" height="82" rx="6" fill="url(#screenGlow)" />
+
+          {/* Glowing Code Lines on Screen */}
+          <circle cx="50" cy="31" r="2.2" fill="#f43f5e" />
+          <circle cx="57" cy="31" r="2.2" fill="#f59e0b" />
+          <circle cx="64" cy="31" r="2.2" fill="#10b981" />
+
+          <rect x="50" y="42" width="44" height="4.5" rx="2.25" fill="#38bdf8" opacity="0.9" />
+          <rect x="99" y="42" width="28" height="4.5" rx="2.25" fill="#c084fc" opacity="0.85" />
+          <rect x="58" y="53" width="66" height="4.5" rx="2.25" fill="#818cf8" opacity="0.75" />
+          <rect x="58" y="64" width="52" height="4.5" rx="2.25" fill="#e2e8f0" opacity="0.65" />
+          <rect x="115" y="64" width="32" height="4.5" rx="2.25" fill="#38bdf8" opacity="0.8" />
+          <rect x="50" y="75" width="38" height="4.5" rx="2.25" fill="#c084fc" opacity="0.85" />
+          <rect x="93" y="75" width="58" height="4.5" rx="2.25" fill="#38bdf8" opacity="0.6" />
+          <rect x="58" y="86" width="76" height="4.5" rx="2.25" fill="#818cf8" opacity="0.55" />
+
+          {/* Laptop Keyboard Base (3D perspective trapezoid) */}
+          <path
+            d="M32 112H188L208 134C210 136.5 208 140 204 140H16C12 140 10 136.5 12 134L32 112Z"
+            fill="#18181b"
+            stroke="url(#baseGrad)"
+            strokeWidth="2.2"
+          />
+          {/* Trackpad */}
+          <rect x="92" y="126" width="36" height="8" rx="3" fill="#312e81" stroke="#818cf8" strokeOpacity="0.5" strokeWidth="1" />
+        </svg>
       </FadeIn>
 
       {/* Top-right 3D asset */}
