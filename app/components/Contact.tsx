@@ -9,7 +9,6 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  Quote,
 } from 'lucide-react';
 import FadeIn from './FadeIn';
 import { ContactButton, LiveProjectButton } from './Buttons';
@@ -135,16 +134,6 @@ export default function ContactSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br from-blue-500/20 via-indigo-500/10 to-red-500/15 blur-2xl"
                 />
-
-                <div className="relative z-10 flex items-center justify-between gap-2 mb-4">
-                  <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-blue-300">
-                    <Quote className="w-3.5 h-3.5 text-red-400" />
-                    <span>Daily Mindset</span>
-                  </span>
-                  <span className="text-[11px] font-mono text-[#D7E2EA]/60">
-                    {String(quoteIdx + 1).padStart(2, '0')} / {motivationalQuotes.length}
-                  </span>
-                </div>
 
                 <div className="relative z-10 min-h-[84px] sm:min-h-[96px] flex items-center">
                   <AnimatePresence mode="wait">
