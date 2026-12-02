@@ -9,8 +9,6 @@ import {
   Copy,
   Check,
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   Quote,
 } from 'lucide-react';
 import FadeIn from './FadeIn';
@@ -80,17 +78,9 @@ export default function ContactSection() {
   useEffect(() => {
     const timer = setInterval(() => {
       setQuoteIdx((prev) => (prev + 1) % motivationalQuotes.length);
-    }, 6000);
+    }, 60000);
     return () => clearInterval(timer);
   }, []);
-
-  const prevQuote = () => {
-    setQuoteIdx((prev) => (prev - 1 + motivationalQuotes.length) % motivationalQuotes.length);
-  };
-
-  const nextQuote = () => {
-    setQuoteIdx((prev) => (prev + 1) % motivationalQuotes.length);
-  };
 
   const handleCopy = (value: string, key: string) => {
     navigator.clipboard.writeText(value);
@@ -160,52 +150,15 @@ export default function ContactSection() {
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={quoteIdx}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+                      initial={{ opacity: 0, filter: 'blur(12px)', scale: 0.96, y: 6 }}
+                      animate={{ opacity: 1, filter: 'blur(0px)', scale: 1, y: 0 }}
+                      exit={{ opacity: 0, filter: 'blur(12px)', scale: 1.04, y: -6 }}
+                      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                       className="font-[var(--font-cursive)] italic font-semibold text-xl sm:text-2xl text-[#D7E2EA] leading-relaxed tracking-wide"
                     >
                       &ldquo;{motivationalQuotes[quoteIdx]}&rdquo;
                     </motion.p>
                   </AnimatePresence>
-                </div>
-
-                <div className="relative z-10 mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5">
-                    {motivationalQuotes.map((_, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setQuoteIdx(i)}
-                        aria-label={`Show quote ${i + 1}`}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          i === quoteIdx
-                            ? 'w-5 bg-gradient-to-r from-blue-400 to-red-400'
-                            : 'w-1.5 bg-white/20 hover:bg-white/45'
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={prevQuote}
-                      aria-label="Previous quote"
-                      className="p-1.5 rounded-full border border-white/15 bg-white/5 text-[#D7E2EA]/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={nextQuote}
-                      aria-label="Next quote"
-                      className="p-1.5 rounded-full border border-white/15 bg-white/5 text-[#D7E2EA]/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
-                    >
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
                 </div>
               </div>
             </FadeIn>
