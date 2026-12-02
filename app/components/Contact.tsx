@@ -1,10 +1,36 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Mail, Phone, FileText, Copy, Check, ArrowUpRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Mail,
+  Phone,
+  FileText,
+  Copy,
+  Check,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
+} from 'lucide-react';
 import FadeIn from './FadeIn';
 import { ContactButton, LiveProjectButton } from './Buttons';
 import GalaxyBackground from './GalaxyBackground';
+
+const motivationalQuotes = [
+  'Stay silent, work hard, and let your success make the noise.',
+  'Your biggest competition is the person you see in the mirror every day.',
+  'Never beg for respect. Build yourself so strong that respect comes naturally.',
+  'Your roots may be in the soil, but your dreams should touch the sky.',
+  'Fall seven times, rise eight. Giving up was never in your blood.',
+  "Don't compete with the world. Become better than the person you were yesterday.",
+  'Let them doubt you. Your success will be the answer they never expected.',
+  'Discipline will take you places where motivation alone never could.',
+  "Bad times don't break strong people; they reveal who they really are.",
+  'Never forget your roots when you reach the heights you once dreamed of.',
+  "Your past doesn't define you, your decisions today shape your tomorrow.",
+  "We don't wait for opportunities; we create our own path and make history.",
+];
 
 function GithubIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -49,6 +75,22 @@ export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [quoteIdx, setQuoteIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setQuoteIdx((prev) => (prev + 1) % motivationalQuotes.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const prevQuote = () => {
+    setQuoteIdx((prev) => (prev - 1 + motivationalQuotes.length) % motivationalQuotes.length);
+  };
+
+  const nextQuote = () => {
+    setQuoteIdx((prev) => (prev + 1) % motivationalQuotes.length);
+  };
 
   const handleCopy = (value: string, key: string) => {
     navigator.clipboard.writeText(value);
@@ -76,20 +118,99 @@ export default function ContactSection() {
     >
       <GalaxyBackground />
       <div className="relative z-10 max-w-6xl mx-auto">
-        <FadeIn delay={0} y={40}>
-          <h2
-            className="hero-heading font-black uppercase leading-none tracking-tight"
-            style={{ fontSize: 'clamp(2.8rem, 9vw, 130px)' }}
-          >
-            Let’s work together.
-          </h2>
-        </FadeIn>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          {/* Left: Heading & Subtitle */}
+          <div className="lg:col-span-7">
+            <FadeIn delay={0} y={40}>
+              <h2
+                className="hero-heading font-black uppercase leading-none tracking-tight"
+                style={{ fontSize: 'clamp(2.8rem, 8vw, 112px)' }}
+              >
+                Let’s work together.
+              </h2>
+            </FadeIn>
 
-        <FadeIn delay={0.1} y={20}>
-          <p className="text-[#D7E2EA]/80 max-w-2xl text-base sm:text-lg mt-4">
-            I&apos;m actively looking for Software Engineering and AI Engineer opportunities. Reach out directly or drop a message through the form.
-          </p>
-        </FadeIn>
+            <FadeIn delay={0.1} y={20}>
+              <p className="text-[#D7E2EA]/80 max-w-2xl text-base sm:text-lg mt-4">
+                I&apos;m actively looking for Software Engineering and AI Engineer opportunities. Reach out directly or drop a message through the form.
+              </p>
+            </FadeIn>
+          </div>
+
+          {/* Right: Interactive 12-Quote Motivational Card in Empty Header Space */}
+          <div className="lg:col-span-5">
+            <FadeIn delay={0.2} y={24}>
+              <div className="relative rounded-[28px] border border-white/15 bg-zinc-950/75 backdrop-blur-md p-6 sm:p-7 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br from-blue-500/20 via-indigo-500/10 to-red-500/15 blur-2xl"
+                />
+
+                <div className="relative z-10 flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-blue-300">
+                    <Quote className="w-3.5 h-3.5 text-red-400" />
+                    <span>Daily Mindset</span>
+                  </span>
+                  <span className="text-[11px] font-mono text-[#D7E2EA]/60">
+                    {String(quoteIdx + 1).padStart(2, '0')} / {motivationalQuotes.length}
+                  </span>
+                </div>
+
+                <div className="relative z-10 min-h-[84px] sm:min-h-[96px] flex items-center">
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={quoteIdx}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+                      className="font-[var(--font-cursive)] italic font-semibold text-xl sm:text-2xl text-[#D7E2EA] leading-relaxed tracking-wide"
+                    >
+                      &ldquo;{motivationalQuotes[quoteIdx]}&rdquo;
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+
+                <div className="relative z-10 mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-1.5">
+                    {motivationalQuotes.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => setQuoteIdx(i)}
+                        aria-label={`Show quote ${i + 1}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          i === quoteIdx
+                            ? 'w-5 bg-gradient-to-r from-blue-400 to-red-400'
+                            : 'w-1.5 bg-white/20 hover:bg-white/45'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={prevQuote}
+                      aria-label="Previous quote"
+                      className="p-1.5 rounded-full border border-white/15 bg-white/5 text-[#D7E2EA]/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextQuote}
+                      aria-label="Next quote"
+                      className="p-1.5 rounded-full border border-white/15 bg-white/5 text-[#D7E2EA]/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-16">
           {/* Left Column: Direct Channels & Resume */}
