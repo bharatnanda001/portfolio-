@@ -126,15 +126,10 @@ export default function ContactSection() {
             </FadeIn>
           </div>
 
-          {/* Right: Interactive 12-Quote Motivational Card in Empty Header Space */}
+          {/* Right: Interactive 12-Quote Motivational Text in Empty Header Space */}
           <div className="lg:col-span-5">
             <FadeIn delay={0.2} y={24}>
-              <div className="relative rounded-[28px] border border-white/15 bg-zinc-950/75 backdrop-blur-md p-6 sm:p-7 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br from-blue-500/20 via-indigo-500/10 to-red-500/15 blur-2xl"
-                />
-
+              <div className="relative bg-transparent p-2 sm:p-4">
                 <div className="relative z-10 min-h-[84px] sm:min-h-[96px] flex items-center">
                   <AnimatePresence mode="wait">
                     <motion.p
