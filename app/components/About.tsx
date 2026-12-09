@@ -242,8 +242,8 @@ export default function AboutSection() {
       </FadeIn>
 
       {/* Centered Content (z-30, with subtle dark radial shield so planes pass strictly behind text) */}
-      <div className="relative z-30 flex flex-col items-center gap-16 sm:gap-20 md:gap-24 max-w-4xl mx-auto">
-        <div className="relative flex flex-col items-center gap-10 sm:gap-14 md:gap-16 px-4 py-6">
+      <div className="relative z-30 flex flex-col items-center gap-10 sm:gap-20 md:gap-24 max-w-4xl mx-auto">
+        <div className="relative flex flex-col items-center gap-6 sm:gap-14 md:gap-16 px-2 sm:px-4 py-4 sm:py-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[#0C0C0C]/85 blur-2xl"

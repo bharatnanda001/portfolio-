@@ -47,8 +47,8 @@ export default function HeroSection() {
       <GalaxyBackground />
 
       {/* Top Navbar */}
-      <FadeIn delay={0} y={-20} as="nav" className="relative z-40 w-full px-4 sm:px-6 md:px-10 pt-5 sm:pt-6 md:pt-8">
-        <div className="flex items-center justify-between gap-2 w-full">
+      <FadeIn delay={0} y={-20} as="nav" className="relative z-40 w-full px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 md:pt-8">
+        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1.5 sm:gap-2 w-full">
           {navLinks.map((link) => {
             const isActive = activeNav === link.label;
             return (
@@ -58,7 +58,7 @@ export default function HeroSection() {
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
                 onClick={() => setActiveNav(link.label)}
-                className={`group relative font-[var(--font-cursive)] italic font-semibold tracking-wide text-sm sm:text-2xl md:text-3xl lg:text-[2rem] transition-all duration-300 hover:scale-105 active:scale-95 whitespace-nowrap ${
+                className={`group relative py-1 font-[var(--font-cursive)] italic font-semibold tracking-wide text-[17px] sm:text-2xl md:text-3xl lg:text-[2rem] transition-all duration-300 hover:scale-105 active:scale-95 whitespace-nowrap ${
                   isActive
                     ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-red-400 drop-shadow-[0_0_16px_rgba(96,165,250,0.85)]'
                     : 'text-[#D7E2EA] hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-blue-400 hover:via-indigo-300 hover:to-red-400 hover:drop-shadow-[0_0_14px_rgba(96,165,250,0.8)] active:drop-shadow-[0_0_18px_rgba(248,113,113,0.95)]'
@@ -139,9 +139,9 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="relative z-30 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 pb-10 sm:pb-12 px-6 md:px-10">
+      <div className="relative z-30 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5 sm:gap-6 pb-8 sm:pb-12 px-4 sm:px-6 md:px-10">
         <FadeIn delay={0.35} y={20}>
-          <div className="relative pl-4 sm:pl-5 max-w-[360px] sm:max-w-[480px] md:max-w-[560px] font-[var(--font-inter)]">
+          <div className="relative pl-4 sm:pl-5 max-w-full sm:max-w-[480px] md:max-w-[560px] font-[var(--font-inter)]">
             {/* Far-left 2px glowing vertical gradient accent line */}
             <span
               aria-hidden="true"
@@ -191,12 +191,14 @@ export default function HeroSection() {
           </div>
         </FadeIn>
 
-        <FadeIn delay={0.5} y={20}>
-          <div className="flex items-center gap-3 sm:gap-4">
-            <LiveProjectButton href="#projects">
+        <FadeIn delay={0.5} y={20} className="w-full sm:w-auto">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 w-full sm:w-auto">
+            <LiveProjectButton href="#projects" className="flex-1 sm:flex-initial justify-center px-5! py-2.5! sm:px-8! sm:py-3!">
               View Projects ↓
             </LiveProjectButton>
-            <ContactButton href="#contact">Contact Me</ContactButton>
+            <ContactButton href="#contact" className="flex-1 sm:flex-initial justify-center px-6! py-2.5! sm:px-10! sm:py-3.5! md:px-12! md:py-4!">
+              Contact Me
+            </ContactButton>
           </div>
         </FadeIn>
       </div>

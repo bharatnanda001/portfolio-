@@ -103,7 +103,7 @@ export default function ContactSection() {
   return (
     <footer
       id="contact"
-      className="relative bg-[#0C0C0C] border-t border-[#D7E2EA]/15 px-5 sm:px-8 md:px-10 py-24 sm:py-32 overflow-hidden"
+      className="relative bg-[#0C0C0C] border-t border-[#D7E2EA]/15 px-4 sm:px-8 md:px-10 py-16 sm:py-24 md:py-32 overflow-hidden"
     >
       <GalaxyBackground />
       <div className="relative z-10 max-w-6xl mx-auto">
@@ -129,8 +129,8 @@ export default function ContactSection() {
           {/* Right: Transparent Framed 12-Quote Box in Empty Header Space */}
           <div className="lg:col-span-5">
             <FadeIn delay={0.2} y={24}>
-              <div className="relative rounded-[28px] border border-white/15 bg-transparent p-6 sm:p-7">
-                <div className="relative z-10 min-h-[84px] sm:min-h-[96px] flex items-center">
+              <div className="relative rounded-[24px] sm:rounded-[28px] border border-white/15 bg-transparent p-5 sm:p-7">
+                <div className="relative z-10 min-h-[72px] sm:min-h-[96px] flex items-center">
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={quoteIdx}
@@ -138,7 +138,7 @@ export default function ContactSection() {
                       animate={{ opacity: 1, filter: 'blur(0px)', scale: 1, y: 0 }}
                       exit={{ opacity: 0, filter: 'blur(12px)', scale: 1.04, y: -6 }}
                       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-[var(--font-cursive)] italic font-semibold text-xl sm:text-2xl text-[#D7E2EA] leading-relaxed tracking-wide"
+                      className="font-[var(--font-cursive)] italic font-semibold text-lg sm:text-2xl text-[#D7E2EA] leading-relaxed tracking-wide"
                     >
                       &ldquo;{motivationalQuotes[quoteIdx]}&rdquo;
                     </motion.p>

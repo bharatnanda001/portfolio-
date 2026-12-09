@@ -469,7 +469,7 @@ function BrowserPreviewTile({
           </div>
 
           {/* Clickable Architecture Layer Chips */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-1.5 sm:gap-2">
             {preview.highlights.map((item, idx) => {
               const isSelected = activeLayer === idx;
               return (
@@ -555,7 +555,7 @@ function ProjectCard({
   };
 
   return (
-    <div className="min-h-[88vh] lg:h-[88vh] mb-10 lg:mb-0 flex items-start justify-center sticky top-16 sm:top-20 md:top-28">
+    <div className="relative mb-8 lg:mb-0 lg:h-[88vh] flex items-start justify-center lg:sticky lg:top-28">
       <motion.div
         ref={cardRef}
         onMouseMove={handleCardMouseMove}
@@ -564,7 +564,7 @@ function ProjectCard({
           scale,
           top: `${index * 20}px`,
         }}
-        className={`relative w-full max-w-6xl overflow-hidden rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border border-white/10 bg-zinc-950/95 transition-colors duration-300 ${theme.cardHover} shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_-20px_50px_rgba(0,0,0,0.85)] p-5 sm:p-7 md:p-9 flex flex-col`}
+        className={`relative w-full max-w-6xl overflow-hidden rounded-[28px] sm:rounded-[45px] md:rounded-[60px] border border-white/10 bg-zinc-950/95 transition-colors duration-300 ${theme.cardHover} shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_-20px_50px_rgba(0,0,0,0.85)] p-5 sm:p-7 md:p-9 flex flex-col`}
       >
         {/* Cursor-Following Spotlight Glow */}
         <div
@@ -660,7 +660,7 @@ function ProjectCard({
           {/* Right: Two-column Bento Preview Grid (stacks cleanly on mobile) */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-5 gap-3 sm:h-[260px] md:h-[285px]">
             {/* Top-Left & Bottom-Left Stacked Bento Tiles */}
-            <div className="col-span-1 sm:col-span-2 grid grid-cols-2 sm:grid-cols-1 sm:flex sm:flex-col gap-3 h-full">
+            <div className="col-span-1 sm:col-span-2 grid grid-cols-1 sm:flex sm:flex-col gap-3 h-full">
               {/* Top-Left Bento Tile: Live Metric */}
               <div
                 className={`flex-1 rounded-[24px] sm:rounded-[28px] border p-3.5 sm:p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 ${theme.metricCard}`}

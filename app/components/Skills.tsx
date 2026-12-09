@@ -353,10 +353,10 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative bg-[#FFFFFF] text-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32"
+      className="relative bg-[#FFFFFF] text-[#0C0C0C] rounded-t-[32px] sm:rounded-t-[50px] md:rounded-t-[60px] px-4 sm:px-8 md:px-10 py-16 sm:py-24 md:py-32"
     >
       <div className="max-w-5xl mx-auto">
-        <div className="relative mb-16 sm:mb-20 md:mb-28">
+        <div className="relative mb-12 sm:mb-20 md:mb-28">
           {/* Decorative Coding Symbols */}
           <span
             aria-hidden="true"
