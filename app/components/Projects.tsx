@@ -1,7 +1,14 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+  MotionValue,
+} from 'framer-motion';
 import { ArrowUpRight, Search, Sparkles } from 'lucide-react';
 import FadeIn from './FadeIn';
 import { LiveProjectButton } from './Buttons';
@@ -218,7 +225,7 @@ const projects: ProjectItem[] = [
     },
     preview: {
       domain: 'interviewexplainer.com',
-      image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=85',
+      image: '/marquee/showcase-1.jpg',
       kicker: 'ARCHITECTURE & PREVIEW',
       caption: '1 LAKH+ GLOBAL VISITORS',
       highlights: ['Next.js App Router', 'Spring Boot API', 'Docker + CI/CD'],
@@ -248,7 +255,7 @@ const projects: ProjectItem[] = [
     },
     preview: {
       domain: 'log-route-ai.vercel.app',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+      image: '/marquee/showcase-2.jpg',
       kicker: 'ARCHITECTURE & PREVIEW',
       caption: 'REAL-TIME ELD TELEMATICS',
       highlights: ['PostgreSQL + Redis TTL', 'WebSocket Live Sync', 'Jest Compliance Suite'],
@@ -278,7 +285,7 @@ const projects: ProjectItem[] = [
     },
     preview: {
       domain: 'ai-resume-analyzer.vercel.app',
-      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85',
+      image: '/marquee/showcase-3.jpg',
       kicker: 'ARCHITECTURE & PREVIEW',
       caption: 'SEMANTIC RESUME ENGINE',
       highlights: ['FastAPI REST Backend', 'Skill Gap Detection', 'Tailored Cover Letters'],
@@ -309,7 +316,7 @@ const projects: ProjectItem[] = [
     },
     preview: {
       domain: 'movie-mint.onrender.com',
-      image: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85',
+      image: '/marquee/showcase-4.jpg',
       kicker: 'ARCHITECTURE & PREVIEW',
       caption: 'ML RECOMMENDATION ENGINE',
       highlights: ['Flask + scikit-learn', 'TMDB Streaming Data', 'Gemini Chat Assistant'],
@@ -339,7 +346,7 @@ const projects: ProjectItem[] = [
     },
     preview: {
       domain: 'ai-quiz-generator.vercel.app',
-      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85',
+      image: '/marquee/showcase-5.jpg',
       kicker: 'ARCHITECTURE & PREVIEW',
       caption: 'ADAPTIVE QUIZ PIPELINE',
       highlights: ['OCR Slide Fallback', 'Pydantic Validation', 'PDF & DOCX Export'],
@@ -395,7 +402,7 @@ const projects: ProjectItem[] = [
     },
     preview: {
       domain: 'alfina-erp.internal',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+      image: '/marquee/showcase-6.jpg',
       kicker: 'ARCHITECTURE & PREVIEW',
       caption: 'ENTERPRISE BILLING SAAS',
       highlights: ['Node.js + Express', 'MySQL Query Tuning', 'GitHub Actions CI/CD'],
@@ -447,17 +454,19 @@ function BrowserPreviewTile({
 
       {/* Browser Viewport */}
       <div className="group/preview relative flex-1 overflow-hidden bg-zinc-950">
-        {showImage && (
-          <img
+        {showImage && preview.image && (
+          <Image
             src={preview.image}
             alt={`${title} product preview`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 35vw"
             loading="lazy"
             onError={() => setImgError(true)}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-40 group-hover/preview:opacity-55 group-hover/preview:scale-105 transition-all duration-500"
+            className="object-cover object-center opacity-40 group-hover/preview:opacity-55 group-hover/preview:scale-105 transition-all duration-500"
           />
         )}
 
-        <div className={`relative z-10 w-full h-full p-4 sm:p-5 flex flex-col justify-start gap-3 ${theme.previewGlow}`}>
+        <div className={`relative z-10 w-full h-full p-4 pb-20 sm:p-5 sm:pb-20 flex flex-col justify-start gap-3 ${theme.previewGlow}`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -532,6 +541,17 @@ function ProjectCard({
   const targetScale = 1 - (totalCards - 1 - index) * 0.025;
   const rangeStart = index / totalCards;
   const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
+  const prefersReducedMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
   const theme = ACCENT_THEMES[project.accent];
 
   const cardRef = useRef<HTMLDivElement>(null);
@@ -541,7 +561,7 @@ function ProjectCard({
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
 
   const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!isDesktop || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     setSpotlight({
       x: e.clientX - rect.left,
@@ -555,16 +575,20 @@ function ProjectCard({
   };
 
   return (
-    <div className="relative mb-8 lg:mb-0 lg:h-[88vh] flex items-start justify-center lg:sticky lg:top-28">
+    <div className="relative mb-6 sm:mb-8 lg:mb-0 lg:h-[88vh] flex items-start justify-center lg:sticky lg:top-24">
       <motion.div
         ref={cardRef}
         onMouseMove={handleCardMouseMove}
         onMouseLeave={handleCardMouseLeave}
-        style={{
-          scale,
-          top: `${index * 20}px`,
-        }}
-        className={`relative w-full max-w-6xl overflow-hidden rounded-[28px] sm:rounded-[45px] md:rounded-[60px] border border-white/10 bg-zinc-950/95 transition-colors duration-300 ${theme.cardHover} shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_-20px_50px_rgba(0,0,0,0.85)] p-5 sm:p-7 md:p-9 flex flex-col`}
+        style={
+          isDesktop && !prefersReducedMotion
+            ? {
+                scale,
+                top: `${index * 20}px`,
+              }
+            : undefined
+        }
+        className={`relative w-full max-w-6xl overflow-hidden rounded-[24px] sm:rounded-[40px] md:rounded-[52px] border border-white/10 bg-zinc-950/95 transition-colors duration-300 ${theme.cardHover} shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_-20px_50px_rgba(0,0,0,0.85)] p-4 sm:p-7 md:p-9 flex flex-col`}
       >
         {/* Cursor-Following Spotlight Glow */}
         <div
@@ -592,10 +616,10 @@ function ProjectCard({
             </span>
             <div>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest mb-1.5 ${theme.badge}`}
+                className={`inline-flex items-center gap-1.5 rounded-2xl sm:rounded-full border px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider sm:tracking-widest mb-1.5 leading-snug ${theme.badge}`}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${theme.dot} animate-pulse`} />
-                {project.badge}
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${theme.dot} animate-pulse`} />
+                <span>{project.badge}</span>
               </span>
               <h3 className="font-black uppercase text-2xl sm:text-4xl text-white tracking-tight leading-none">
                 {project.title}
@@ -658,7 +682,7 @@ function ProjectCard({
           </div>
 
           {/* Right: Two-column Bento Preview Grid (stacks cleanly on mobile) */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-5 gap-3 sm:h-[260px] md:h-[285px]">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-5 gap-3 min-h-[260px] lg:min-h-[295px]">
             {/* Top-Left & Bottom-Left Stacked Bento Tiles */}
             <div className="col-span-1 sm:col-span-2 grid grid-cols-1 sm:flex sm:flex-col gap-3 h-full">
               {/* Top-Left Bento Tile: Live Metric */}
@@ -699,7 +723,8 @@ function ProjectCard({
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={project.snippet.title}
-                        className="w-full bg-transparent text-[10px] text-zinc-200 placeholder:text-zinc-500 outline-none"
+                        aria-label={project.snippet.label}
+                        className="w-full bg-transparent text-base sm:text-[11px] text-zinc-200 placeholder:text-zinc-500 outline-none"
                       />
                     </div>
                     <span
