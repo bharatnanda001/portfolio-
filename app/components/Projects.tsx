@@ -207,7 +207,7 @@ const projects: ProjectItem[] = [
     title: 'InterviewExplainer',
     badge: 'Live • Production Platform • 1 Lakh+ Visitors',
     description:
-      'Live production interview prep platform on Cloudflare serving 1 Lakh+ visitors worldwide (3,000–4,000 daily). Containerized with Docker, automated via GitHub Actions CI/CD, and accelerated with a frontend Bloom filter.',
+      'Built and operate a high-traffic interview prep platform on Cloudflare serving 1 Lakh+ global visitors (3,000–4,000 daily). Cut redundant search traffic with a frontend Bloom filter and automated zero-downtime Docker deployments.',
     stack: ['Next.js', 'Spring Boot', 'Docker', 'Cloudflare', 'GitHub Actions'],
     accent: 'blue',
     liveUrl: 'https://www.interviewexplainer.com/',
@@ -237,7 +237,7 @@ const projects: ProjectItem[] = [
     title: 'LogRoute AI',
     badge: 'Live • FMCSA-Compliant ELD & Trip Planner',
     description:
-      'Backend-driven FMCSA-compliant ELD/HOS trip planning platform with a 49 CFR Part 395 compliance engine, Redis TTL caching, WebSocket real-time telematics, interactive 24-hour duty timeline editor, and DVIR / Form 395.8 PDF export.',
+      'Solved manual commercial HOS compliance errors by engineering a 49 CFR Part 395 trip-planning engine with live WebSocket telematics and Redis TTL caching. Supports interactive 24-hour duty editing and instant Form 395.8 PDF export.',
     stack: ['Node.js', 'PostgreSQL', 'Redis', 'WebSocket', 'React', 'Vercel'],
     accent: 'emerald',
     githubUrl: 'https://github.com/bharatnanda001/LogRoute-AI-ELD-Trip-Planner',
@@ -267,7 +267,7 @@ const projects: ProjectItem[] = [
     title: 'AI Resume Analyzer',
     badge: 'Live • ATS Optimization & Career Insights',
     description:
-      'Semantic resume analysis platform offering real-time weighted ATS scoring, compound skill gap detection, and personalized AI cover letter generation.',
+      'Built a semantic ATS analyzer that fixes generic keyword-matching failures via weighted skill scoring, compound gap detection, and tailored AI cover letters.',
     stack: ['Python', 'FastAPI', 'Vercel', 'Tailwind CSS', 'NLP'],
     accent: 'cyan',
     githubUrl: 'https://github.com/bharatnanda001/AI-Resume-Analyzer',
@@ -297,7 +297,7 @@ const projects: ProjectItem[] = [
     title: 'Movie Mint',
     badge: 'Live • AI Recommendation & Streaming Guide',
     description:
-      'Full-stack movie recommendation system utilizing TF-IDF and Cosine Similarity ML filtering, TMDB live API integration, and Gemini conversational assistant.',
+      'Solved choice overload in streaming by combining TF-IDF + Cosine Similarity ML filtering with live TMDB metadata and a Gemini conversational recommender.',
     stack: ['Python', 'Flask', 'scikit-learn', 'Gemini API', 'TMDB API', 'Render'],
     accent: 'rose',
     githubUrl: 'https://github.com/bharatnanda001/Movie-mint-',
@@ -328,7 +328,7 @@ const projects: ProjectItem[] = [
     title: 'AI Quiz Generator',
     badge: 'Live • Adaptive Learning System',
     description:
-      'Full-stack application transforming PPTX and PDF lecture slides into interactive quizzes dynamically using NLP pipelines, spaCy, KeyBERT, and Gemini AI.',
+      'Cut manual study-prep time by turning PDF/PPTX lecture decks into configurable quizzes using OCR fallbacks, spaCy/KeyBERT extraction, and resilient LLM pipelines.',
     stack: ['Python', 'FastAPI', 'React', 'spaCy', 'KeyBERT', 'Gemini API'],
     accent: 'purple',
     githubUrl: 'https://github.com/bharatnanda001/AI-Quiz-Generator-',
@@ -358,7 +358,7 @@ const projects: ProjectItem[] = [
     title: 'Arogya',
     badge: 'Privacy-First AI Health OS',
     description:
-      'Evidence-grounded RAG clinical wellness assistant with offline Flan-T5 models, FAISS vector search, longitudinal patient memory (SQLite), and cloud Gemini fallback.',
+      'Built a privacy-first clinical RAG assistant that keeps patient memory offline via local Flan-T5 + FAISS vector search with an optional cloud Gemini fallback.',
     stack: ['Python', 'Streamlit', 'Flan-T5', 'FAISS', 'SQLite', 'Docker'],
     accent: 'teal',
     githubUrl: 'https://github.com/bharatnanda001/Arogya-health-care-chatbot',
@@ -386,7 +386,7 @@ const projects: ProjectItem[] = [
     title: 'Alfina ERP',
     badge: 'Quotation Management System',
     description:
-      'Scalable ERP quotation management platform with JWT authentication, CI/CD automated deployment, and optimized database workflows.',
+      'Streamlined multi-company quotation-to-invoice workflows in production by building automated recurring billing, JWT/RBAC isolation, and CI/CD pipelines.',
     stack: ['React', 'Node.js', 'Express', 'MySQL', 'Docker'],
     accent: 'amber',
     githubUrl: 'https://github.com/bharatnanda001',

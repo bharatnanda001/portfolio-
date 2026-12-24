@@ -7,6 +7,7 @@ import {
   useSpring,
   useTransform,
   useMotionValueEvent,
+  useReducedMotion,
   MotionValue,
 } from 'framer-motion';
 import {
@@ -326,6 +327,7 @@ export default function SkillsSection() {
   const skillsTrackRef = useRef<HTMLDivElement>(null);
   const [scrollDir, setScrollDir] = useState<'down' | 'up'>('down');
   const prevProgressRef = useRef(0);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: skillsTrackRef,
@@ -342,6 +344,7 @@ export default function SkillsSection() {
   const trailHeight = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (prefersReducedMotion) return;
     if (latest > prevProgressRef.current) {
       setScrollDir('down');
     } else if (latest < prevProgressRef.current) {
@@ -468,14 +471,21 @@ export default function SkillsSection() {
                       </div>
 
                       <div className="flex flex-wrap gap-2">
-                        {domain.skills.map((skill) => (
-                          <span
-                            key={skill}
-                            className="border border-[#0C0C0C]/20 rounded-full px-3.5 py-1 text-xs sm:text-sm font-medium text-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-white transition-colors duration-200 cursor-default"
-                          >
-                            {skill}
-                          </span>
-                        ))}
+                        {domain.skills.map((skill, idx) => {
+                          const isPrimary = idx < 3;
+                          return (
+                            <span
+                              key={skill}
+                              className={`rounded-full px-3 sm:px-3.5 py-1 text-xs sm:text-sm font-medium transition-colors duration-200 cursor-default max-w-full break-words ${
+                                isPrimary
+                                  ? 'bg-[#0C0C0C] text-white border border-[#0C0C0C] shadow-xs'
+                                  : 'border border-[#0C0C0C]/20 text-[#0C0C0C] hover:bg-[#0C0C0C] hover:text-white'
+                              }`}
+                            >
+                              {skill}
+                            </span>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>

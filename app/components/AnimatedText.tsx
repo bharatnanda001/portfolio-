@@ -18,7 +18,7 @@ function Char({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.2, 1]);
+  const opacity = useTransform(progress, range, [0.62, 1]);
   return (
     <motion.span style={{ opacity }} className="inline">
       {char}
@@ -30,7 +30,7 @@ export default function AnimatedText({ text, className = '', style }: AnimatedTe
   const containerRef = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 0.8', 'end 0.2'],
+    offset: ['start 0.9', 'end 0.55'],
   });
 
   const chars = text.split('');
