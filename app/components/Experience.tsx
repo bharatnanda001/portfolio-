@@ -1,107 +1,90 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import React from 'react';
+import {
+  Trophy,
+  GitBranch,
+  Sparkles,
+  Award,
+} from 'lucide-react';
+import FadeIn from './FadeIn';
 
-const education = [
+const achievements = [
   {
-    school: 'Galgotias University',
-    degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
-    duration: '2023 – 2027',
-    color: '#8b5cf6',
+    icon: Trophy,
+    accent: 'text-amber-400 border-amber-400/25 bg-amber-500/10',
+    title: '1700+ LeetCode Rating',
+    desc: '500+ DSA problems solved across LeetCode, GeeksforGeeks & Codeforces',
+  },
+  {
+    icon: GitBranch,
+    accent: 'text-cyan-400 border-cyan-400/25 bg-cyan-500/10',
+    title: 'Open Source Contributor',
+    desc: 'Contributed bug fixes to Android Camera module and RAG pipeline',
+  },
+  {
+    icon: Sparkles,
+    accent: 'text-blue-400 border-blue-400/25 bg-blue-500/10',
+    title: 'Google AI Essentials',
+    desc: 'Certified by Google in Generative AI systems & prompt engineering',
+  },
+  {
+    icon: Award,
+    accent: 'text-purple-400 border-purple-400/25 bg-purple-500/10',
+    title: 'GitHub Foundations',
+    desc: 'Certified by GitHub Education & GUVI Java Programming',
   },
 ];
 
-const achievements = [
-  { icon: '🏆', title: '1700+ LeetCode Rating', desc: '500+ problems solved across LeetCode, GFG & Codeforces' },
-  { icon: '🌐', title: 'Open Source Contributor', desc: 'Bug fixes to Android Camera module and RAG pipeline' },
-  { icon: '🤖', title: 'Google AI Essentials', desc: 'Certified by Google in Generative AI systems' },
-  { icon: '📜', title: 'GitHub Foundations', desc: 'Certified by GitHub Education & GUVI Java' },
-];
-
-export default function Experience() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
+export default function ExperienceSection() {
   return (
-    <section id="experience" className="relative py-32 overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-600/6 rounded-full blur-[130px] pointer-events-none" />
-
-      <motion.div 
-        ref={ref} 
-        initial={{ opacity: 0, scale: 0.85, y: 50 }}
-        animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-6xl mx-auto px-6"
-      >
-        <div className="text-center mb-16">
-          <span className="font-mono text-xs text-cyan-400 tracking-widest uppercase">// Journey</span>
-          <h2 className="font-sora font-bold text-4xl md:text-5xl text-white mt-3">
-            Education &amp; <span className="gradient-text">Achievements</span>
-          </h2>
+    <section
+      id="experience"
+      className="relative bg-[#0C0C0C] text-[#D7E2EA] border-t border-white/10 px-4 sm:px-8 md:px-10 py-16 sm:py-24 md:py-32"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-12 sm:mb-16 md:mb-20">
+          <FadeIn delay={0} y={32}>
+            <h2
+              className="hero-heading font-black uppercase leading-none tracking-tight text-center"
+              style={{ fontSize: 'clamp(2.3rem, 9vw, 128px)' }}
+            >
+              Achievements
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.1} y={18}>
+            <p className="font-[var(--font-cursive)] italic font-semibold text-lg sm:text-xl md:text-2xl tracking-wide text-[#BBCCD7]/90 mt-4 max-w-2xl mx-auto">
+              Competitive programming, open source contributions, and verified certifications.
+            </p>
+          </FadeIn>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Education */}
-          <div className="space-y-8">
-            <motion.h3
-              initial={{ opacity: 0, x: -20 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6 }}
-              className="font-sora font-semibold text-lg text-violet-400 font-mono tracking-wider"
-            >
-              EDUCATION
-            </motion.h3>
-
-            {education.map((edu, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -30 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.7, delay: 0.2 }}
-                className="glass rounded-2xl p-6 border border-white/5"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-xl">
-                    🎓
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {achievements.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <FadeIn key={item.title} delay={0.1 + idx * 0.06} y={20}>
+                <article className="h-full rounded-[22px] sm:rounded-[26px] border border-white/12 bg-zinc-950/90 p-5 sm:p-6 hover:border-white/25 transition-colors flex flex-col gap-3.5">
+                  <div
+                    aria-hidden="true"
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${item.accent}`}
+                  >
+                    <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-sora font-bold text-white text-sm">{edu.school}</h4>
-                    <p className="text-violet-400 font-mono text-xs">{edu.degree}</p>
+                    <h3 className="font-bold text-white text-sm sm:text-base leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                </div>
-                <div className="flex gap-4 text-xs text-slate-500 font-mono">
-                  <span>📅 {edu.duration}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Achievements */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
-          >
-            <h3 className="font-mono font-semibold text-lg text-pink-400 tracking-wider mb-6">ACHIEVEMENTS</h3>
-            <div className="grid grid-cols-2 gap-3">
-              {achievements.map((a, i) => (
-                <motion.div
-                  key={a.title}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={inView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
-                  className="glass rounded-xl p-4 border border-white/5 hover:border-pink-500/20 transition-all group"
-                >
-                  <span className="text-2xl">{a.icon}</span>
-                  <h4 className="font-sora font-semibold text-white text-xs mt-2 leading-tight">{a.title}</h4>
-                  <p className="text-slate-500 text-xs mt-1">{a.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+                </article>
+              </FadeIn>
+            );
+          })}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
