@@ -4,12 +4,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
   motion,
-  useScroll,
-  useTransform,
+  AnimatePresence,
   useReducedMotion,
-  MotionValue,
 } from 'framer-motion';
-import { ArrowUpRight, Search, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Search, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import FadeIn from './FadeIn';
 import { LiveProjectButton } from './Buttons';
 
@@ -527,20 +525,33 @@ function BrowserPreviewTile({
   );
 }
 
+const pageFlipVariants = {
+  enter: (dir: number) => ({
+    rotateY: dir > 0 ? 72 : -72,
+    opacity: 0,
+    scale: 0.96,
+    transformOrigin: dir > 0 ? 'left center' : 'right center',
+  }),
+  center: {
+    rotateY: 0,
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
+  },
+  exit: (dir: number) => ({
+    rotateY: dir > 0 ? -72 : 72,
+    opacity: 0,
+    scale: 0.96,
+    transformOrigin: dir > 0 ? 'left center' : 'right center',
+    transition: { duration: 0.38, ease: [0.4, 0, 1, 1] as const },
+  }),
+};
+
 function ProjectCard({
   project,
-  index,
-  totalCards,
-  progress,
 }: {
   project: ProjectItem;
-  index: number;
-  totalCards: number;
-  progress: MotionValue<number>;
 }) {
-  const targetScale = 1 - (totalCards - 1 - index) * 0.025;
-  const rangeStart = index / totalCards;
-  const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
   const prefersReducedMotion = useReducedMotion();
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -561,7 +572,7 @@ function ProjectCard({
   const [selectedTech, setSelectedTech] = useState<string | null>(null);
 
   const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isDesktop || !cardRef.current) return;
+    if (!isDesktop || prefersReducedMotion || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     setSpotlight({
       x: e.clientX - rect.left,
@@ -575,21 +586,17 @@ function ProjectCard({
   };
 
   return (
-    <div className="relative mb-6 sm:mb-8 lg:mb-0 lg:h-[88vh] flex items-start justify-center lg:sticky lg:top-24">
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleCardMouseMove}
-        onMouseLeave={handleCardMouseLeave}
-        style={
-          isDesktop && !prefersReducedMotion
-            ? {
-                scale,
-                top: `${index * 20}px`,
-              }
-            : undefined
-        }
-        className={`relative w-full max-w-6xl overflow-hidden rounded-[24px] sm:rounded-[40px] md:rounded-[52px] border border-white/10 bg-zinc-950/95 transition-colors duration-300 ${theme.cardHover} shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_-20px_50px_rgba(0,0,0,0.85)] p-4 sm:p-7 md:p-9 flex flex-col`}
-      >
+    <div
+      ref={cardRef}
+      onMouseMove={handleCardMouseMove}
+      onMouseLeave={handleCardMouseLeave}
+      className={`relative w-full max-w-6xl mx-auto overflow-hidden rounded-[24px] sm:rounded-[40px] md:rounded-[48px] border border-white/10 bg-zinc-950/95 transition-colors duration-300 ${theme.cardHover} shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_rgba(0,0,0,0.85)] p-5 sm:p-7 md:p-9 flex flex-col`}
+    >
+      {/* Subtle Book Spine Crease on Left Edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-white/[0.04] to-transparent"
+      />
         {/* Cursor-Following Spotlight Glow */}
         <div
           aria-hidden="true"
@@ -768,17 +775,30 @@ function ProjectCard({
             />
           </div>
         </div>
-      </motion.div>
     </div>
   );
 }
 
 export default function ProjectsSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const prefersReducedMotion = useReducedMotion();
+
+  const goToPage = (nextIndex: number) => {
+    if (nextIndex === activeIndex) return;
+    setDirection(nextIndex > activeIndex ? 1 : -1);
+    setActiveIndex(nextIndex);
+  };
+
+  const handlePrev = () => {
+    setDirection(-1);
+    setActiveIndex((prev) => (prev - 1 + projects.length) % projects.length);
+  };
+
+  const handleNext = () => {
+    setDirection(1);
+    setActiveIndex((prev) => (prev + 1) % projects.length);
+  };
 
   return (
     <section
@@ -786,7 +806,7 @@ export default function ProjectsSection() {
       className="relative bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 z-10 pb-24 px-4 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-16 md:mb-20">
+        <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
           <FadeIn delay={0} y={40}>
             <h2
               className="hero-heading font-black uppercase leading-none tracking-tight text-center"
@@ -814,17 +834,79 @@ export default function ProjectsSection() {
           </FadeIn>
         </div>
 
-        {/* Sticky Stacking Cards Container */}
-        <div ref={containerRef} className="relative">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              totalCards={projects.length}
-              progress={scrollYProgress}
-            />
-          ))}
+        {/* Page Selector Tabs + Prev/Next Controls */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0">
+            {projects.map((proj, idx) => {
+              const isCurrent = idx === activeIndex;
+              return (
+                <button
+                  key={proj.id}
+                  type="button"
+                  onClick={() => goToPage(idx)}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                    isCurrent
+                      ? 'bg-white text-black font-bold shadow-[0_0_16px_rgba(255,255,255,0.25)]'
+                      : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25'
+                  }`}
+                >
+                  {proj.num}
+                  <span className="hidden md:inline ml-1.5">{proj.title}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous project page"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>Prev</span>
+            </button>
+            <span className="text-xs font-mono text-zinc-400 px-1.5">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next project page"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider text-[#D7E2EA] hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* 3D Page-Flipping Book Stage */}
+        <div className="relative" style={{ perspective: 1800 }}>
+          {/* Layered Book Page Edges Behind Active Page */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block pointer-events-none absolute inset-y-3 -right-2 left-4 rounded-[44px] border border-white/[0.06] bg-zinc-900/40 -z-10"
+          />
+          <div
+            aria-hidden="true"
+            className="hidden sm:block pointer-events-none absolute inset-y-6 -right-4 left-8 rounded-[44px] border border-white/[0.04] bg-zinc-900/20 -z-20"
+          />
+
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={projects[activeIndex].id}
+              custom={direction}
+              variants={prefersReducedMotion ? undefined : pageFlipVariants}
+              initial={prefersReducedMotion ? { opacity: 0 } : 'enter'}
+              animate={prefersReducedMotion ? { opacity: 1 } : 'center'}
+              exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              <ProjectCard project={projects[activeIndex]} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
